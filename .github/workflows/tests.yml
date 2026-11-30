@@ -1,0 +1,44 @@
+name: tests
+
+on:
+  push:
+  pull_request:
+  # Once a week, run the same tests against the real API to catch the mock drifting from reality
+  schedule:
+    - cron: "0 6 * * 1"   # Mondays 06:00 UTC
+  workflow_dispatch:
+
+jobs:
+  mock:
+    name: Resilience tests (mock)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+          cache: maven
+      - run: mvn -B test
+
+  real:
+    name: Contract vs real API + drift report
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+          cache: maven
+      - name: Same contract tests, real API
+        run: mvn -B test -Dgroups=real
+      - name: Mock vs real comparison
+        if: always()
+        run: mvn -B test -Dgroups=compare
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mock-vs-real
+          path: reports/mock-vs-real.md
