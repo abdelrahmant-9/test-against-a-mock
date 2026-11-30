@@ -1,0 +1,10 @@
+{
+  "name": "Extra: the server drops the connection",
+  "request": {
+    "method": "GET",
+    "urlPath": "/products/9000"
+  },
+  "response": {
+    "fault": "CONNECTION_RESET_BY_PEER"
+  }
+}

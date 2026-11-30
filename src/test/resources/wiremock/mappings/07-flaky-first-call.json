@@ -1,0 +1,19 @@
+{
+  "name": "Extra: flaky, first call fails with 503 ...",
+  "scenarioName": "flaky",
+  "requiredScenarioState": "Started",
+  "newScenarioState": "recovered",
+  "request": {
+    "method": "GET",
+    "urlPath": "/products/9503"
+  },
+  "response": {
+    "status": 503,
+    "headers": {
+      "Content-Type": "application/json; charset=utf-8"
+    },
+    "jsonBody": {
+      "message": "Service Unavailable"
+    }
+  }
+}

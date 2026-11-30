@@ -1,0 +1,16 @@
+{
+  "name": "Extra: ... second call works",
+  "scenarioName": "flaky",
+  "requiredScenarioState": "recovered",
+  "request": {
+    "method": "GET",
+    "urlPath": "/products/9503"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json; charset=utf-8"
+    },
+    "bodyFileName": "product-1.json"
+  }
+}

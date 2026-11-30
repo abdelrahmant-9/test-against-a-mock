@@ -1,0 +1,15 @@
+{
+  "name": "Failure 2: correct answer, but 5 seconds late (client limit is 2 s)",
+  "request": {
+    "method": "GET",
+    "urlPath": "/products/9504"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json; charset=utf-8"
+    },
+    "bodyFileName": "product-1.json",
+    "fixedDelayMilliseconds": 5000
+  }
+}

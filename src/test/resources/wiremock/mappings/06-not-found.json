@@ -1,0 +1,16 @@
+{
+  "name": "Extra: 404 in the same format as the real API",
+  "request": {
+    "method": "GET",
+    "urlPath": "/products/0"
+  },
+  "response": {
+    "status": 404,
+    "headers": {
+      "Content-Type": "application/json; charset=utf-8"
+    },
+    "jsonBody": {
+      "message": "Product with id '0' not found"
+    }
+  }
+}

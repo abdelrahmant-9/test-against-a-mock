@@ -1,0 +1,14 @@
+{
+  "name": "Success: product 1 (body recorded from the real API)",
+  "request": {
+    "method": "GET",
+    "urlPath": "/products/1"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json; charset=utf-8"
+    },
+    "bodyFileName": "product-1.json"
+  }
+}
